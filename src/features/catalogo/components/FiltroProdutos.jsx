@@ -8,7 +8,7 @@ export default function FiltroProdutos({
         <span>Buscar por nome</span>
         <span className="entrada-busca">
           <i className="lupa" aria-hidden="true" />
-          <input ref={campoBusca} type="search" name="busca" placeholder="Ex.: teclado, mouse, monitor…" autoComplete="off"
+          <input ref={campoBusca} type="search" name="busca" placeholder="Teclado, mouse, monitor…" autoComplete="off"
             value={busca} onChange={(evento) => onFiltro('busca', evento.target.value)} />
         </span>
       </label>

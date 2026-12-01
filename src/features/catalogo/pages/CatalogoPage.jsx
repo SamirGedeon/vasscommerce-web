@@ -51,6 +51,14 @@ export default function CatalogoPage({ aviso, onAviso, filtros, onFiltros, onNov
     irParaProdutos()
   }
 
+  function explorarCategoria(nome) {
+    const categoria = categorias.categorias.find((item) => item.nome === nome)
+    const id = categoria ? String(categoria.id) : ''
+    if (id !== categoriaId) prepararBusca()
+    onFiltros({ ...filtrosIniciais, categoriaId: id })
+    irParaProdutos()
+  }
+
   function abrirOfertas() {
     if (categoriaId) prepararBusca()
     onFiltros({ ...filtrosIniciais, ofertas: true })
@@ -92,7 +100,8 @@ export default function CatalogoPage({ aviso, onAviso, filtros, onFiltros, onNov
   return (
     <>
       {aviso && <div className="aviso-catalogo"><Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso></div>}
-      <DestaqueCatalogo onNovo={onNovo} onOfertas={abrirOfertas} ocupado={excluindoId !== null} />
+      <DestaqueCatalogo onNovo={onNovo} onOfertas={abrirOfertas} onExplorarCategoria={explorarCategoria}
+        ocupado={excluindoId !== null} />
       <CategoriasCatalogo categorias={categorias.categorias} categoriaId={categoriaId}
         onSelecionar={abrirCategoria} ocupado={excluindoId !== null} />
       <section id="produtos" className="vitrine" ref={vitrine} tabIndex={-1} aria-labelledby="titulo-produtos">
