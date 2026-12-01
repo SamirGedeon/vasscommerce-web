@@ -41,10 +41,12 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.12; font-weight: 80
 h3 { font-size: 1.075rem; line-height: 1.25; font-weight: 800; letter-spacing: -.027em; }
 .container { width: min(100% - 5rem, 82rem); margin-inline: auto; }
 main.container { padding-block: 1.5rem 3rem; }
-.pular { position: fixed; top: .5rem; left: .5rem; z-index: 2; padding: .65rem; background: #fff; color: var(--azul-escuro); transform: translateY(-160%); }
+#conteudo { scroll-margin-top: 5rem; }
+.pular { position: fixed; top: .5rem; left: .5rem; z-index: 5; padding: .65rem; background: #fff; color: var(--azul-escuro); transform: translateY(-160%); }
 .pular:focus { transform: none; }
 
 .cabecalho { background: var(--vinho); border-bottom: 1px solid #4f1517; }
+.cabecalho--vitrine { position: sticky; top: 0; z-index: 4; }
 .cabecalho-conteudo { display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; gap: 1rem; }
 .marca { display: inline-flex; align-items: center; flex: 0 0 auto; min-height: 2.75rem; padding: 0; border: 0; border-radius: .45rem; background: transparent; }
 .marca img { display: block; width: clamp(10.5rem, 48vw, 13.75rem); height: auto; }
@@ -53,6 +55,25 @@ main.container { padding-block: 1.5rem 3rem; }
 .cabecalho-nav a { display: grid; align-items: center; min-height: 2.75rem; padding-inline: .25rem; color: #fef0f2; font-size: .86rem; font-weight: 750; text-decoration: none; }
 .cabecalho-nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .cabecalho-nav a:focus-visible { outline-color: #fff; border-radius: .3rem; }
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cabecalho--vitrine::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: linear-gradient(90deg, #975be4, #e0b7ff, #9deee4);
+      transform-origin: left;
+      animation: progresso-vitrine linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes progresso-vitrine {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
 
 .botao {
   display: inline-flex;

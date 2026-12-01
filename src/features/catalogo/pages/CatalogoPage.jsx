@@ -135,8 +135,11 @@ export default function CatalogoPage({ aviso, onAviso, filtros, onFiltros, onNov
       </section>
       {detalhes && <ProdutoDetalhes produto={detalhes} onFechar={() => setDetalhes(null)} />}
       <footer className="vitrine-rodape">
-        {import.meta.env.MODE === 'pages' && 'Vitrine pública do projeto acadêmico. '}
-        As fotos do catálogo são ilustrativas.
+        <p>
+          {import.meta.env.MODE === 'pages' && 'Vitrine pública do projeto acadêmico. '}
+          As fotos do catálogo são ilustrativas.
+        </p>
+        <a href="#conteudo">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </footer>
     </>
   )

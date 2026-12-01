@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import setup from '@/assets/catalogo/campanha.webp'
+import setup from '@/assets/catalogo/arcade-setup.webp'
 import monitores from '@/assets/catalogo/gamer-monitores.webp'
 import audio from '@/assets/catalogo/gamer-audio.webp'
 
@@ -9,7 +9,6 @@ const destaques = [
     titulo: 'O próximo upgrade do seu setup.',
     descricao: 'Áudio, monitores e periféricos para trabalhar, jogar e criar.',
     imagem: setup,
-    posicao: 'direita',
   },
   {
     nome: 'Monitores',
@@ -56,8 +55,8 @@ export default function DestaqueCatalogo({ onNovo, onOfertas, onExplorarCategori
         </div>
       </div>
       <div className="destaque-visual">
-        <img key={destaque.imagem} className={'destaque-foto' + (destaque.posicao ? ' destaque-foto--direita' : '')}
-          src={destaque.imagem} alt="" width={indice === 0 ? 1440 : 960} height="720"
+        <img key={destaque.imagem} className="destaque-foto"
+          src={destaque.imagem} alt="" width="960" height={indice === 0 ? 1200 : 720}
           fetchPriority={indice === 0 ? 'high' : 'auto'} />
       </div>
     </section>

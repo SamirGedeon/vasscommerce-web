@@ -39,6 +39,7 @@ export default function App() {
     if (cancelar) cancelar.click()
     else {
       voltarAoCatalogo()
+      if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search)
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
   }

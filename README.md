@@ -4,7 +4,9 @@ Painel acadêmico de catálogo para a API VassCommerce. Desenvolvido por Samir G
 
 ## Vitrine pública
 
-A [vitrine no GitHub Pages](https://samirgedeon.github.io/vasscommerce-web/) tem destaques interativos de setup, monitores e áudio, além de busca, ofertas, ordenação por preço e detalhes dos produtos. Os dados vêm de uma exportação da API da atividade. Para reconstruir a publicação, rode `npm ci` e `npm run build:pages`. O GitHub Pages serve a pasta `docs/` da branch `main`.
+A [vitrine no GitHub Pages](https://samirgedeon.github.io/vasscommerce-web/) tem destaques interativos de setup, monitores e áudio, além de busca, ofertas, ordenação por preço e detalhes dos produtos. O cabeçalho acompanha a rolagem, e os cartões entram em cena ao chegar à área visível. O movimento acompanha a preferência de acessibilidade do navegador.
+
+Os dados vêm de uma exportação da API da atividade. Para reconstruir a publicação, rode `npm ci` e `npm run build:pages`. O GitHub Pages serve a pasta `docs/` da branch `main`.
 
 O modo local abaixo usa a API Java e tem os recursos de cadastro, edição e exclusão.
 
