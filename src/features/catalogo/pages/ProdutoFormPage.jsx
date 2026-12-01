@@ -1,4 +1,4 @@
-import embalagem from '@/assets/catalogo/embalagem.webp'
+import setup from '@/assets/catalogo/arcade-setup.webp'
 import { Aviso } from '@/shared/components'
 import { ProdutoForm } from '../components'
 import { useCategorias } from '../hooks/useCategorias'
@@ -50,7 +50,8 @@ export default function ProdutoFormPage({ produtoId, onSalvo, onCancelar, onVolt
             onEnviar={salvar} onCancelar={onCancelar} onOcupado={onOcupado} />}
         </div>
         <aside className="formulario-guia" aria-labelledby="guia-vitrine">
-          <img src={foto ?? embalagem} alt="" width="480" height="400" />
+          <img className={foto ? 'formulario-guia-produto' : undefined}
+            src={foto ?? setup} alt="" width={foto ? 480 : 960} height={foto ? 400 : 1200} />
           <div className="formulario-guia-texto">
             <h2 id="guia-vitrine">Na vitrine</h2>
             <p>Uma promoção abaixo do preço original destaca o desconto. Com estoque zero, o produto aparece como esgotado.</p>

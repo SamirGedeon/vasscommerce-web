@@ -106,7 +106,7 @@ body:has(.detalhes[open]) { overflow: hidden; }
   .categorias-catalogo ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.vitrine-pagina {
+.vitrine-pagina, .formulario-pagina {
   --tinta: #f7efff;
   --tinta-suave: #cabbd8;
   --borda: #453050;
@@ -116,7 +116,9 @@ body:has(.detalhes[open]) { overflow: hidden; }
   --painel: #1d1329;
   color: var(--tinta);
 }
-body:has(.vitrine-pagina) {
+body:has(.vitrine-pagina, .formulario-pagina) {
+  min-height: 100vh;
+  min-height: 100dvh;
   background: radial-gradient(ellipse at 75% 3%, #3d1551 0, transparent 46rem),
     radial-gradient(ellipse at 2% 32rem, #221746 0, transparent 40rem), #100a19;
 }

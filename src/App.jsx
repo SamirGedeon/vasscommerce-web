@@ -48,7 +48,8 @@ export default function App() {
     <>
       <a className="pular" href="#conteudo">Ir para o conteúdo</a>
       <Cabecalho onInicio={irAoInicio} ocupado={ocupado} mostrarMenu={tela === 'catalogo'} />
-      <main id="conteudo" className={tela === 'catalogo' ? 'container vitrine-pagina' : 'container'} ref={main} tabIndex={-1}>
+      <main id="conteudo" className={tela === 'catalogo' ? 'container vitrine-pagina' : 'container formulario-pagina'}
+        ref={main} tabIndex={-1}>
         {tela === 'catalogo'
           ? <CatalogoPage aviso={aviso} onAviso={setAviso} filtros={filtros} onFiltros={setFiltros}
               onNovo={import.meta.env.MODE === 'pages' ? undefined : () => abrirFormulario()}
