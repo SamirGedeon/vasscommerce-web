@@ -1,0 +1,180 @@
+{
+  "categorias": [
+    {
+      "id": 5,
+      "nome": "Acessórios"
+    },
+    {
+      "id": 3,
+      "nome": "Áudio"
+    },
+    {
+      "id": 4,
+      "nome": "Cadeiras"
+    },
+    {
+      "id": 2,
+      "nome": "Monitores"
+    },
+    {
+      "id": 1,
+      "nome": "Periféricos"
+    }
+  ],
+  "produtos": [
+    {
+      "id": 10,
+      "nome": "Apoio para os Pés",
+      "descricao": "Altura e inclinação ajustáveis",
+      "preco": 89.9,
+      "precoPromocional": null,
+      "emPromocao": false,
+      "estoque": 10,
+      "disponivel": true,
+      "categoria": {
+        "id": 4,
+        "nome": "Cadeiras"
+      }
+    },
+    {
+      "id": 9,
+      "nome": "Cadeira Ergonômica",
+      "descricao": "Apoio lombar e braços reguláveis",
+      "preco": 1299,
+      "precoPromocional": null,
+      "emPromocao": false,
+      "estoque": 4,
+      "disponivel": true,
+      "categoria": {
+        "id": 4,
+        "nome": "Cadeiras"
+      }
+    },
+    {
+      "id": 8,
+      "nome": "Caixa de Som Bluetooth",
+      "descricao": "Resistente à água, 10 h de bateria",
+      "preco": 149.9,
+      "precoPromocional": 119.9,
+      "emPromocao": true,
+      "estoque": 20,
+      "disponivel": true,
+      "categoria": {
+        "id": 3,
+        "nome": "Áudio"
+      }
+    },
+    {
+      "id": 7,
+      "nome": "Headset com Microfone",
+      "descricao": "Som estéreo e cancelamento de ruído",
+      "preco": 189.9,
+      "precoPromocional": null,
+      "emPromocao": false,
+      "estoque": 12,
+      "disponivel": true,
+      "categoria": {
+        "id": 3,
+        "nome": "Áudio"
+      }
+    },
+    {
+      "id": 12,
+      "nome": "Hub USB-C de Samir Gedeon Machado",
+      "descricao": "Hub de alumínio com portas USB, HDMI e leitor de cartão.",
+      "preco": 129.9,
+      "precoPromocional": 99.9,
+      "emPromocao": true,
+      "estoque": 3,
+      "disponivel": true,
+      "categoria": {
+        "id": 1,
+        "nome": "Periféricos"
+      }
+    },
+    {
+      "id": 5,
+      "nome": "Monitor 24 Full HD",
+      "descricao": "Painel IPS de 75 Hz",
+      "preco": 899,
+      "precoPromocional": 799,
+      "emPromocao": true,
+      "estoque": 5,
+      "disponivel": true,
+      "categoria": {
+        "id": 2,
+        "nome": "Monitores"
+      }
+    },
+    {
+      "id": 6,
+      "nome": "Monitor 27 QHD",
+      "descricao": "Resolução 2560 x 1440, 144 Hz",
+      "preco": 1599,
+      "precoPromocional": null,
+      "emPromocao": false,
+      "estoque": 3,
+      "disponivel": true,
+      "categoria": {
+        "id": 2,
+        "nome": "Monitores"
+      }
+    },
+    {
+      "id": 2,
+      "nome": "Mouse Sem Fio",
+      "descricao": "Sensor de 7200 DPI e bateria recarregável",
+      "preco": 129.9,
+      "precoPromocional": null,
+      "emPromocao": false,
+      "estoque": 30,
+      "disponivel": true,
+      "categoria": {
+        "id": 1,
+        "nome": "Periféricos"
+      }
+    },
+    {
+      "id": 3,
+      "nome": "Mousepad Grande",
+      "descricao": "90 x 40 cm, base antiderrapante",
+      "preco": 59.9,
+      "precoPromocional": null,
+      "emPromocao": false,
+      "estoque": 0,
+      "disponivel": false,
+      "categoria": {
+        "id": 1,
+        "nome": "Periféricos"
+      }
+    },
+    {
+      "id": 1,
+      "nome": "Teclado Mecânico ABNT2",
+      "descricao": "Switches marrons e iluminação branca",
+      "preco": 249.9,
+      "precoPromocional": 199.9,
+      "emPromocao": true,
+      "estoque": 15,
+      "disponivel": true,
+      "categoria": {
+        "id": 1,
+        "nome": "Periféricos"
+      }
+    },
+    {
+      "id": 4,
+      "nome": "Webcam Full HD",
+      "descricao": "1080p com microfone embutido",
+      "preco": 219,
+      "precoPromocional": null,
+      "emPromocao": false,
+      "estoque": 8,
+      "disponivel": true,
+      "categoria": {
+        "id": 1,
+        "nome": "Periféricos"
+      }
+    }
+  ]
+}

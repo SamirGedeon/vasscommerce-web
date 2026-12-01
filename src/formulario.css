@@ -1,0 +1,39 @@
+.pagina-form { max-width: 72rem; margin-inline: auto; padding-top: .35rem; }
+.voltar-form {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: .45rem;
+  padding: .35rem .5rem .35rem 0;
+  background: transparent;
+  color: #233ab3;
+  font-size: .86rem;
+  font-weight: 800;
+}
+.voltar-form:hover { text-decoration: underline; }
+.titulo-pagina { margin: .4rem 0 1.55rem; }
+.titulo-pagina p { margin-top: .55rem; color: var(--tinta-suave); font-weight: 570; line-height: 1.5; }
+.formulario-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .43fr); gap: 1rem; align-items: start; animation: entrar .32s var(--movimento) both; }
+.formulario { padding: clamp(1rem, 4vw, 1.7rem); background: #fff; border: 1px solid var(--borda); border-radius: 1rem; }
+.formulario fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.formulario-aviso { margin-bottom: 1rem; }
+.campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1rem; }
+.campo-largo { grid-column: 1 / -1; }
+.campo-erro { color: var(--erro); font-size: .79rem; font-weight: 700; }
+.controle [aria-invalid="true"] { border-color: var(--erro); background: #fff8fa; }
+.formulario-acoes { display: flex; justify-content: end; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--borda); }
+.formulario-guia { overflow: hidden; border-radius: 1rem; background: #e9eeff; }
+.formulario-guia img { display: block; width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; }
+.formulario-guia-texto { padding: .98rem 1.12rem 1.25rem; }
+.formulario-guia h2 { color: #20328c; font-size: 1.2rem; line-height: 1.15; letter-spacing: -.03em; }
+.formulario-guia p { margin-top: .45rem; color: #434f79; font-size: .84rem; line-height: 1.6; }
+.so-leitura { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+@media (max-width: 55rem) {
+  .formulario-layout { grid-template-columns: 1fr; }
+  .formulario-guia { display: none; }
+}
+@media (max-width: 34rem) {
+  .campos { grid-template-columns: 1fr; }
+}

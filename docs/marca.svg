@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="marca-titulo">
+  <title id="marca-titulo">VassCommerce</title>
+  <rect width="64" height="64" rx="16" fill="#2944DB"/>
+  <path fill="#fff" d="m13 19 11.4 3.9L32 40l7.6-17.1L51 19 37.2 47H26.8Z"/>
+  <path fill="#D8FCA8" d="m32 12 9 4-9 4-9-4Z"/>
+</svg>
