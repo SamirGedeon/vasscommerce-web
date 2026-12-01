@@ -12,7 +12,7 @@ O modo local abaixo usa a API Java e tem os recursos de cadastro, edição e exc
 
 ## Requisitos
 
-- Node.js 22 ou 24 e npm.
+- Node.js 22.12 ou mais recente na série 22, ou Node.js 24, com npm.
 - JDK 17 ou mais recente.
 - Arquivo `vasscommerce-api.jar` fornecido com a atividade.
 
@@ -57,15 +57,19 @@ npm run preview
 
 Com a API ainda aberta, acesse [http://localhost:4173](http://localhost:4173).
 
+## Entrega acadêmica
+
+Use a versão local com a API Java para os testes e os quatro prints do tutorial. Entregue no AVA o endereço do repositório ou o ZIP do código-fonte sem `node_modules`, junto com os prints da vitrine, do erro 400, do erro 422 e do cadastro com o nome do aluno e o aviso verde.
+
 ## Aparência e imagens
 
-A vitrine usa o cabeçalho vinho do tutorial, uma seção de destaque em azul-cobalto e fotos ilustrativas geradas para o projeto. Os arquivos WebP ficam em `src/assets/catalogo/`. O front-end associa as fotos aos nomes dos produtos conhecidos e exibe um cartão “Sem foto” para os demais. As descrições, os preços e o estoque vêm da API. A fonte Manrope é servida localmente e sua licença fica em `src/assets/fontes/`.
+A vitrine usa cabeçalho violeta translúcido, fundo escuro e destaques de setup, monitores e áudio. As fotos ilustrativas ficam em `src/assets/catalogo/`. Nos produtos iniciais, o ID mantém a foto associada após uma edição do nome. Os itens sem imagem exibem “Sem foto”. As descrições, os preços e o estoque vêm da API. A fonte Manrope e sua licença ficam em `src/assets/fontes/`.
 
 A marca horizontal, a versão clara usada no cabeçalho e o favicon ficam na pasta `public/`.
 
 ## Telas
 
-- **Vitrine** — lista os produtos, exibe a promoção e o preço original riscado, sinaliza estoque zero e permite buscar por nome e filtrar por categoria. Os filtros são preservados ao voltar da edição e podem ser limpos com um botão. Ações de editar e excluir ficam nos cartões. A exclusão pede confirmação.
+- **Vitrine** — lista os produtos, exibe a promoção e o preço original riscado, sinaliza estoque zero e permite buscar por nome, filtrar por categoria, ver ofertas e ordenar pelo preço em vigor. Os cartões abrem os detalhes do produto. Na versão local, também permitem editar e excluir com confirmação.
 - **Formulário** — serve para criar e editar. Aceita vírgula ou ponto nos valores e exige número inteiro de unidades. As validações 400 da API aparecem sob os campos, e a mensagem 422 aparece no topo. Quando o produto é salvo, o catálogo volta com o aviso verde.
 
 ## Organização
