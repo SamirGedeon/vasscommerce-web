@@ -45,7 +45,7 @@ npm run dev
 
 Abra [http://localhost:5173](http://localhost:5173). No PowerShell, use `npm.cmd` no lugar de `npm` se a política de execução bloquear `npm.ps1`.
 
-O Vite repassa os caminhos `/api` para a porta 8080, tanto em desenvolvimento quanto no preview. Para as requisições de mesma origem do Vite, o proxy envia ao Spring o cabeçalho Origin da API, inclusive no preview da porta 4173. O banco da API fica em memória. Para reproduzir a apresentação após reiniciar o Java, cadastre novamente **Hub USB-C de Samir Gedeon Machado**, por exemplo com preço 129,90, promoção 99,90, estoque 3 e categoria Periféricos.
+O Vite repassa os caminhos `/api` para a porta 8080, tanto em desenvolvimento quanto no preview. Para as requisições de mesma origem do Vite, o proxy envia ao Spring o cabeçalho Origin da API, inclusive no preview da porta 4173. O banco da API fica em memória e começa com Acessórios vazia, como no tutorial. Após reiniciar o Java, cadastre novamente **Hub USB-C de Samir Gedeon Machado** em **Acessórios**, com preço 129,90, promoção 99,90 e estoque 3.
 
 ### Verificação e preview
 

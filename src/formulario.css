@@ -1,8 +1,3 @@
-body:has(.formulario-pagina) .cabecalho {
-  background-image: linear-gradient(105deg, #46142bd0, #21132eef);
-  border-bottom-color: #533153;
-}
-
 .pagina-form {
   --linha-form: #785a96;
   --campo-form: #17101f;

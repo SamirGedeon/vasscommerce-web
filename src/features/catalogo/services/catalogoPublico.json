@@ -88,8 +88,8 @@
       "estoque": 3,
       "disponivel": true,
       "categoria": {
-        "id": 1,
-        "nome": "Periféricos"
+        "id": 5,
+        "nome": "Acessórios"
       }
     },
     {

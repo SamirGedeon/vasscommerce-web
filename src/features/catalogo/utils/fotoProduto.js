@@ -10,6 +10,12 @@ import mousepad from '@/assets/catalogo/mousepad.webp'
 import teclado from '@/assets/catalogo/teclado.webp'
 import webcam from '@/assets/catalogo/webcam.webp'
 
+// Os IDs da carga inicial seguem os mesmos produtos após uma edição.
+const fotosIniciais = new Map([
+  [1, teclado], [2, mouse], [3, mousepad], [4, webcam], [5, monitor24],
+  [6, monitor27], [7, headset], [8, caixa], [9, cadeira], [10, apoio],
+])
+
 const fotos = new Map([
   ['apoio para os pés', apoio],
   ['cadeira ergonômica', cadeira],
@@ -23,8 +29,8 @@ const fotos = new Map([
   ['webcam full hd', webcam],
 ])
 
-export function fotoProduto(nome) {
+export function fotoProduto({ id, nome }) {
   const nomeNormalizado = nome.trim().toLocaleLowerCase('pt-BR')
   if (/^hub usb-c(?:\s|$)/.test(nomeNormalizado)) return hub
-  return fotos.get(nomeNormalizado)
+  return fotos.get(nomeNormalizado) ?? fotosIniciais.get(id)
 }

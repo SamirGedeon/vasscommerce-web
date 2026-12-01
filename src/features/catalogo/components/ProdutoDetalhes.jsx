@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react'
-import embalagem from '@/assets/catalogo/embalagem.webp'
 import { brl } from '@/shared/utils/formatarMoeda'
 import { fotoProduto } from '../utils/fotoProduto'
 
 export default function ProdutoDetalhes({ produto, onFechar }) {
   const dialogo = useRef(null)
   const { nome, descricao, categoria, preco, precoPromocional, emPromocao, disponivel, estoque } = produto
-  const foto = fotoProduto(nome)
+  const foto = fotoProduto(produto)
 
   useEffect(() => {
     if (!dialogo.current.open) dialogo.current.showModal()
@@ -16,7 +15,9 @@ export default function ProdutoDetalhes({ produto, onFechar }) {
     <dialog ref={dialogo} className="detalhes" aria-labelledby="titulo-detalhes" onClose={onFechar}
       onClick={(evento) => { if (evento.target === evento.currentTarget) dialogo.current.close() }}>
       <div className="detalhes-conteudo">
-        <img className="detalhes-foto" src={foto ?? embalagem} alt="" width="480" height="400" />
+        {foto
+          ? <img className="detalhes-foto" src={foto} alt="" width="480" height="400" />
+          : <div className="detalhes-sem-foto">Sem foto disponível</div>}
         <div className="detalhes-texto">
           <button className="detalhes-fechar" type="button" aria-label="Fechar detalhes"
             onClick={() => dialogo.current.close()}><span aria-hidden="true">×</span></button>

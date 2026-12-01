@@ -1,10 +1,6 @@
 export default function Cabecalho({ onInicio, ocupado, mostrarMenu }) {
-  const classes = ['cabecalho']
-  if (import.meta.env.MODE === 'pages') classes.push('cabecalho--publico')
-  if (mostrarMenu) classes.push('cabecalho--vitrine')
-
   return (
-    <header className={classes.join(' ')}>
+    <header className={mostrarMenu ? 'cabecalho cabecalho--vitrine' : 'cabecalho'}>
       <div className="container cabecalho-conteudo">
         <button className="marca" type="button" onClick={onInicio} disabled={ocupado}>
           <img src={import.meta.env.BASE_URL + 'vasscommerce-logo-clara.svg'} alt="VassCommerce" width="349" height="64" />

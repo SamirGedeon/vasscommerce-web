@@ -5,7 +5,7 @@ import { precoAtual } from '../utils/opcoesCatalogo'
 
 export default function ProdutoCard({ produto, excluindoId, onEditar, onExcluir, onDetalhes }) {
   const { nome, descricao, categoria, preco, precoPromocional, emPromocao, disponivel, estoque } = produto
-  const foto = fotoProduto(nome)
+  const foto = fotoProduto(produto)
   const desconto = emPromocao ? Math.round((1 - precoPromocional / preco) * 100) : 0
 
   return (

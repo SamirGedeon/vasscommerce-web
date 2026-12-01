@@ -14,7 +14,7 @@ export default function ProdutoFormPage({ produtoId, onSalvo, onCancelar, onVolt
   const carregando = categorias.carregando || produto.carregando
   const erro = produto.erro || categorias.erro
   const pronto = !carregando && !erro && categorias.categorias.length > 0
-  const foto = produto.produto ? fotoProduto(produto.produto.nome) : null
+  const foto = produto.produto ? fotoProduto(produto.produto) : null
 
   async function salvar(dto) {
     const salvo = edicao ? await atualizarProduto(produtoId, dto) : await criarProduto(dto)

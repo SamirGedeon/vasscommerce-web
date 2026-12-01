@@ -3,10 +3,11 @@ import cadeiras from '@/assets/catalogo/cadeira.webp'
 import monitores from '@/assets/catalogo/monitor-27.webp'
 import perifericos from '@/assets/catalogo/teclado.webp'
 import embalagem from '@/assets/catalogo/embalagem.webp'
+import hub from '@/assets/catalogo/hub.webp'
 import { useRevelarAoRolar } from '../hooks/useRevelarAoRolar'
 
 const fotos = new Map([
-  ['Áudio', audio], ['Cadeiras', cadeiras],
+  ['Acessórios', hub], ['Áudio', audio], ['Cadeiras', cadeiras],
   ['Monitores', monitores], ['Periféricos', perifericos],
 ])
 
