@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { CatalogoPage, ProdutoFormPage } from '@/features/catalogo'
+import { CatalogoPage, ProdutoFormPage, filtrosIniciais } from '@/features/catalogo'
 import { Cabecalho } from '@/shared/components'
-
-const filtrosIniciais = { categoriaId: '', busca: '' }
 
 export default function App() {
   const [tela, setTela] = useState('catalogo')
@@ -48,7 +46,7 @@ export default function App() {
   return (
     <>
       <a className="pular" href="#conteudo">Ir para o conteúdo</a>
-      <Cabecalho onInicio={irAoInicio} ocupado={ocupado} />
+      <Cabecalho onInicio={irAoInicio} ocupado={ocupado} mostrarMenu={tela === 'catalogo'} />
       <main id="conteudo" className="container" ref={main} tabIndex={-1}>
         {tela === 'catalogo'
           ? <CatalogoPage aviso={aviso} onAviso={setAviso} filtros={filtros} onFiltros={setFiltros}

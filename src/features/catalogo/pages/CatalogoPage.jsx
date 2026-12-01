@@ -2,33 +2,64 @@ import { useRef, useState } from 'react'
 import { Aviso } from '@/shared/components'
 import { FiltroProdutos, ListaProdutos } from '../components'
 import DestaqueCatalogo from '../components/DestaqueCatalogo'
+import CategoriasCatalogo from '../components/CategoriasCatalogo'
+import ProdutoDetalhes from '../components/ProdutoDetalhes'
 import { useCategorias } from '../hooks/useCategorias'
 import { useProdutos } from '../hooks/useProdutos'
 import { excluirProduto } from '../services/produtosService'
+import { filtrosIniciais, precoAtual } from '../utils/opcoesCatalogo'
 
 function normalizarBusca(texto) {
   return texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR')
 }
 
 export default function CatalogoPage({ aviso, onAviso, filtros, onFiltros, onNovo, onEditar }) {
-  const { categoriaId, busca } = filtros
+  const { categoriaId, busca, ordem, ofertas } = filtros
   const [excluindoId, setExcluindoId] = useState(null)
   const [avisoExclusao, setAvisoExclusao] = useState(null)
+  const [detalhes, setDetalhes] = useState(null)
   const campoBusca = useRef(null)
+  const vitrine = useRef(null)
   const categorias = useCategorias()
   const { produtos, carregando, erro, recarregar, prepararBusca, removerDaLista } = useProdutos(categoriaId)
   const termo = normalizarBusca(busca.trim())
-  const visiveis = produtos.filter((produto) => normalizarBusca(produto.nome).includes(termo))
+  const correspondencias = produtos.filter((produto) =>
+    (!ofertas || produto.emPromocao) && normalizarBusca(produto.nome).includes(termo),
+  )
+  const visiveis = ordem === 'catalogo' ? correspondencias : correspondencias.sort(
+    (a, b) => ordem === 'menor-preco' ? precoAtual(a) - precoAtual(b) : precoAtual(b) - precoAtual(a),
+  )
+  const temFiltro = Boolean(categoriaId || busca || ofertas || ordem !== 'catalogo')
+
+  function alterarFiltro(campo, valor) {
+    onFiltros((atual) => ({ ...atual, [campo]: valor }))
+  }
 
   function mudarCategoria(id) {
     if (id === categoriaId) return
     prepararBusca()
-    onFiltros((atual) => ({ ...atual, categoriaId: id }))
+    alterarFiltro('categoriaId', id)
+  }
+
+  function irParaProdutos() {
+    vitrine.current?.focus({ preventScroll: true })
+    vitrine.current?.scrollIntoView({ block: 'start' })
+  }
+
+  function abrirCategoria(id) {
+    mudarCategoria(id)
+    irParaProdutos()
+  }
+
+  function abrirOfertas() {
+    if (categoriaId) prepararBusca()
+    onFiltros({ ...filtrosIniciais, ofertas: true })
+    irParaProdutos()
   }
 
   function limparFiltros() {
     if (categoriaId) prepararBusca()
-    onFiltros({ categoriaId: '', busca: '' })
+    onFiltros(filtrosIniciais)
     campoBusca.current?.focus()
   }
 
@@ -61,19 +92,21 @@ export default function CatalogoPage({ aviso, onAviso, filtros, onFiltros, onNov
   return (
     <>
       {aviso && <div className="aviso-catalogo"><Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso></div>}
-      <DestaqueCatalogo onNovo={onNovo} ocupado={excluindoId !== null} />
-      <section id="produtos" className="vitrine" aria-labelledby="titulo-produtos">
+      <DestaqueCatalogo onNovo={onNovo} onOfertas={abrirOfertas} ocupado={excluindoId !== null} />
+      <CategoriasCatalogo categorias={categorias.categorias} categoriaId={categoriaId}
+        onSelecionar={abrirCategoria} ocupado={excluindoId !== null} />
+      <section id="produtos" className="vitrine" ref={vitrine} tabIndex={-1} aria-labelledby="titulo-produtos">
         <div className="vitrine-barra">
           <div className="lista-titulo">
             <h2 id="titulo-produtos">Vitrine de produtos</h2>
             <div className="lista-resumo">
               {!carregando && !erro && <span role="status">{visiveis.length} {visiveis.length === 1 ? 'produto' : 'produtos'}</span>}
-              {(categoriaId || busca) && <button className="limpar-filtros" type="button" onClick={limparFiltros}
+              {temFiltro && <button className="limpar-filtros" type="button" onClick={limparFiltros}
                 disabled={excluindoId !== null}>Limpar filtros</button>}
             </div>
           </div>
-          <FiltroProdutos categoriaId={categoriaId} categorias={categorias.categorias} busca={busca} campoBusca={campoBusca}
-            onCategoria={mudarCategoria} onBusca={(texto) => onFiltros((atual) => ({ ...atual, busca: texto }))}
+          <FiltroProdutos filtros={filtros} categorias={categorias.categorias} campoBusca={campoBusca}
+            onCategoria={mudarCategoria} onFiltro={alterarFiltro}
             desativarCategoria={categorias.carregando || !!categorias.erro || excluindoId !== null} />
         </div>
         {avisoExclusao && <Aviso tipo={avisoExclusao.tipo}>{avisoExclusao.texto}</Aviso>}
@@ -87,9 +120,11 @@ export default function CatalogoPage({ aviso, onAviso, filtros, onFiltros, onNov
           <button className="botao botao--claro" type="button" onClick={tentarNovamente}>Tentar novamente</button>
         </Aviso>}
         {!carregando && !erro && (visiveis.length
-          ? <ListaProdutos produtos={visiveis} excluindoId={excluindoId} onEditar={onEditar} onExcluir={excluir} />
+          ? <ListaProdutos produtos={visiveis} excluindoId={excluindoId}
+              onEditar={onEditar} onExcluir={excluir} onDetalhes={setDetalhes} />
           : <Aviso>Nenhum produto encontrado.</Aviso>)}
       </section>
+      {detalhes && <ProdutoDetalhes produto={detalhes} onFechar={() => setDetalhes(null)} />}
       <footer className="vitrine-rodape">
         {import.meta.env.MODE === 'pages' && 'Vitrine pública do projeto acadêmico. '}
         As fotos do catálogo são ilustrativas.
